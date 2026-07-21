@@ -2,8 +2,6 @@
 
 把 7–9 幅手繪故事母圖製作成 35–45 秒直式短影片：先從左到右顯現黑白線稿，再沿相同方向逐步填入低飽和色彩。專案包含故事設定驗證、線稿擷取、HyperFrames 頁面生成，以及可安裝的 agent skill。
 
-![「新巴比倫灣區城 · AI 紀元頌」範例預覽](examples/neo-babylon-ai-era/preview.jpg)
-
 目前範例：[`examples/neo-babylon-ai-era`](examples/neo-babylon-ai-era/)
 
 新手直接看：[中文使用方法](docs/usage.md) · [圖片生成模型串接](docs/image-generation.md) · [固定畫風提示詞](docs/prompts.md)
