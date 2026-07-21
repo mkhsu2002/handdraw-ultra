@@ -23,6 +23,10 @@ assets/audio/*
 *.mp3
 *.wav
 
+# Keep checked-in demo assets for the representative example.
+!examples/neo-babylon-ai-era/assets/audio/bgm.mp3
+!examples/neo-babylon-ai-era/renders/neo-babylon-ai-era-demo.mp4
+
 # Credentials and local configuration
 .env
 .env.*
