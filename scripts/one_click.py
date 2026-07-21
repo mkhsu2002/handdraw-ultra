@@ -15,14 +15,14 @@ import requests
 
 
 BEATS = [
-    ("建立问题", "在日常地点建立一个具体的小困难，主角和受影响者同时出现。"),
-    ("展示反应", "展示受影响者的反应，让障碍通过环境和道具变得清楚。"),
-    ("出现线索", "用一个道具特写或小动作出现有用线索。"),
-    ("决定帮助", "主角看见问题并做出帮助的决定，动作和表情要可见。"),
-    ("帮助发生", "展示帮助正在被使用，环境或物体状态随之发生变化。"),
-    ("善意延续", "主角回来、继续行动或把得到的帮助传给别人。"),
-    ("善意扩散", "至少加入一位回应者，让善意扩散成为画面中的行动。"),
-    ("具体结果", "用宽景展示事情已经变好，结尾留下一个克制的情绪结果。"),
+    ("建立問題", "在日常地點建立一個具體的小困難，主角和受影響者同時出現。"),
+    ("展示反應", "展示受影響者的反應，讓障礙透過環境和道具變得清楚。"),
+    ("出現線索", "用一個道具特寫或小動作出現有用線索。"),
+    ("決定幫助", "主角看見問題並做出幫助的決定，動作和表情要可見。"),
+    ("幫助發生", "展示幫助正在被使用，環境或物體狀態隨之發生變化。"),
+    ("善意延續", "主角回來、繼續行動或把得到的幫助傳給別人。"),
+    ("善意擴散", "至少加入一位回應者，讓善意擴散成為畫面中的行動。"),
+    ("具體結果", "用寬景展示事情已經變好，結尾留下一個克制的情緒結果。"),
 ]
 
 
@@ -63,23 +63,23 @@ def strip_json_fence(text: str) -> str:
 
 
 def fallback_scenes(topic: str) -> list[dict]:
-    subject = topic.strip() or "一个普通的善意瞬间"
+    subject = topic.strip() or "一個普通的善意瞬間"
     captions = [
-        f"关于{subject}，一件小事开始了。",
-        "有人遇到了一个没人注意的困难。",
-        "一个不起眼的细节给出了线索。",
-        "主角决定伸手帮一把。",
-        "帮助终于真正发生了。",
-        "温暖没有停在一个人身上。",
-        "旁边的人也加入了进来。",
-        "一件小事，让这里变得不一样。",
+        f"關於{subject}，一件小事開始了。",
+        "有人遇到了一個沒人注意的困難。",
+        "一個不起眼的細節給出了線索。",
+        "主角決定伸手幫一把。",
+        "幫助終於真正發生了。",
+        "溫暖沒有停在一個人身上。",
+        "旁邊的人也加入了進來。",
+        "一件小事，讓這裡變得不一樣。",
     ]
     return [
         {
             "id": f"scene-{index:02d}",
             "duration": 5,
             "caption_lines": [caption],
-            "visual_prompt": f"{beat} 故事主题是“{subject}”。{action}",
+            "visual_prompt": f"{beat} 故事主題是「{subject}」。{action}",
         }
         for index, ((beat, action), caption) in enumerate(zip(BEATS, captions), 1)
     ]
@@ -93,13 +93,13 @@ def generate_story(topic: str, story_config: dict, style_prompt: str) -> list[di
 
     key = api_key(story_config)
     prompt = (
-        "请为一个竖屏手绘暖心短视频生成严格 JSON，不要 Markdown。"
-        f"主题：{topic}。需要 8 幕，每幕包含 id、duration、caption_lines、visual_prompt。"
-        "duration 必须都是 5；caption_lines 是 0-3 条、每条不超过 18 个中文字符；"
-        "visual_prompt 要写清人物、地点、动作、道具、景别和两个以内背景锚点。"
-        "剧情必须有具体因果，至少三幕出现多人或环境变化，结尾要展示可见结果。"
-        "每幕都必须是不同构图。只输出 {\"scenes\":[...]}。"
-        f"固定画风要求：{style_prompt}"
+        "請為一個直式手繪暖心短影片生成嚴格 JSON，不要 Markdown。"
+        f"主題：{topic}。需要 8 幕，每幕包含 id、duration、caption_lines、visual_prompt。"
+        "duration 必須都是 5；caption_lines 是 0-3 條、每條不超過 18 個中文字元；"
+        "visual_prompt 要寫清人物、地點、動作、道具、景別和兩個以內背景錨點。"
+        "劇情必須有具體因果，至少三幕出現多人或環境變化，結尾要展示可見結果。"
+        "每幕都必須是不同構圖。只輸出 {\"scenes\":[...]}。"
+        f"固定畫風要求：{style_prompt}"
     )
     response = requests.post(
         endpoint(base_url, "/chat/completions"),
@@ -178,7 +178,7 @@ def normalize_scene(scene: dict, index: int, topic: str) -> dict:
     if not isinstance(caption_lines, list):
         caption_lines = [str(caption_lines)]
     caption_lines = [str(line)[:18] for line in caption_lines[:3]]
-    visual_prompt = str(scene.get("visual_prompt", f"围绕{topic}展开第{index}幕善意故事。"))
+    visual_prompt = str(scene.get("visual_prompt", f"圍繞{topic}展開第{index}幕善意故事。"))
     return {
         "id": f"scene-{index:02d}",
         "duration": 5,
@@ -195,7 +195,7 @@ def write_story(path: Path, scenes: list[dict], bgm: str) -> None:
         json.dumps(
             {
                 "composition_id": "good-deed-story",
-                "title": "手绘暖心故事",
+                "title": "手繪暖心故事",
                 "width": 720,
                 "height": 960,
                 "fps": 30,
@@ -215,11 +215,11 @@ def write_story(path: Path, scenes: list[dict], bgm: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--topic", required=True, help="故事主题")
-    parser.add_argument("--config", type=Path, required=True, help="本地模型配置 JSON")
-    parser.add_argument("--output", type=Path, default=Path("runs/story"), help="输出目录")
-    parser.add_argument("--dry-run", action="store_true", help="只生成故事配置和提示词，不调用模型")
-    parser.add_argument("--render", action="store_true", help="完成后调用 HyperFrames 渲染 MP4")
+    parser.add_argument("--topic", required=True, help="故事主題")
+    parser.add_argument("--config", type=Path, required=True, help="本機模型設定 JSON")
+    parser.add_argument("--output", type=Path, default=Path("runs/story"), help="輸出目錄")
+    parser.add_argument("--dry-run", action="store_true", help="只生成故事設定和提示詞，不呼叫模型")
+    parser.add_argument("--render", action="store_true", help="完成後呼叫 HyperFrames 渲染 MP4")
     args = parser.parse_args()
 
     config = load_json(args.config)

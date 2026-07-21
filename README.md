@@ -2,24 +2,9 @@
 
 把 7–9 幅手繪故事母圖製作成 35–45 秒直式短影片：先從左到右顯現黑白線稿，再沿相同方向逐步填入低飽和色彩。專案包含故事設定驗證、線稿擷取、HyperFrames 頁面生成，以及可安裝的 agent skill。
 
-目前範例：[`examples/neo-babylon-ai-era`](examples/neo-babylon-ai-era/)
-
 新手直接看：[中文使用方法](docs/usage.md) · [圖片生成模型串接](docs/image-generation.md) · [固定畫風提示詞](docs/prompts.md)
 
 想直接按主題批次生成：[一鍵成片設定](config.example.json)
-
-## 範例：新巴比倫灣區城 · AI 紀元頌
-
-這個 fork 將原來的豆漿故事範例替換為一個 Neo Babylon / 新巴比倫灣區城 demo：
-
-- 5 張未來灣區城市背景圖整理為 8 幕短片
-- 每幕 5 秒，總長 40 秒
-- 720×960、30 fps、H.264 MP4
-- 同源彩色母圖擷取線稿，避免線稿和填色錯位
-- 字幕文字是一段歌頌未來 AI 紀元文明的哲學詩詞
-- BGM 使用本機 `ffmpeg` 生成的 ambient placeholder tone，不依賴外部音樂素材
-
-這個範例重點不是「炫技」，而是證明這個 repo 很適合給 Hermes Agents / Codex 類 agent 操作：素材、故事設定、線稿、HTML timeline、渲染與驗證都可以拆成可檢查的檔案步驟。
 
 ## 特點
 
@@ -115,11 +100,11 @@ npx hyperframes render hyperframes -o renders/story-v1.mp4 --workers 1
 }
 ```
 
-完整欄位和分鏡規則請參閱 [docs/story-spec.md](docs/story-spec.md)，可執行範例請參閱 [examples/neo-babylon-ai-era/story.json](examples/neo-babylon-ai-era/story.json)。
+完整欄位和分鏡規則請參閱 [docs/story-spec.md](docs/story-spec.md)。
 
 ## 畫面原則
 
-- 8 幕通常各約 5 秒，每幕必須是不同構圖；demo 可用同系列背景圖建立節奏，但正式成片應避免只靠裁切湊時長。
+- 8 幕通常各約 5 秒，每幕必須是不同構圖，不可只靠裁切湊時長。
 - 主體通常位於畫面下方 45%–55%，保留大面積紙白留白。
 - 單幀最多 2–3 人、兩個關鍵背景錨點，避免人群、密集建築和大塊黑線。
 - 字幕最多 3 行，每行不超過約 18 個中文字元。
@@ -133,7 +118,7 @@ npx hyperframes render hyperframes -o renders/story-v1.mp4 --workers 1
 
 ## 致謝
 
-感謝原作者／原貢獻者 [xiejunjie524](https://github.com/xiejunjie524) 建立 [`handdraw-story-video`](https://github.com/xiejunjie524/handdraw-story-video)，提供了清楚的手繪短片結構、線稿擷取腳本、HyperFrames 生成器與 Codex Skill 概念。本 fork 的 Neo Babylon 範例是在原始工作流程基礎上進行的 agent-driven demo 改造。
+感謝原作者／原貢獻者 [xiejunjie524](https://github.com/xiejunjie524) 建立 [`handdraw-story-video`](https://github.com/xiejunjie524/handdraw-story-video)，提供了清楚的手繪短片結構、線稿擷取腳本、HyperFrames 生成器與 Codex Skill 概念。
 
 ## 素材與許可
 

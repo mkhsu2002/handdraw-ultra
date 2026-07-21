@@ -117,7 +117,7 @@ def render_prop(scene: dict) -> str:
         )
     return (
         f'<g class="prop-copy" data-show-at="{float(prop.get("show_at", 1.5)):g}" '
-        f'transform="rotate({rotation:g} {x:g} {y:g})" aria-label="画面内文字">'
+        f'transform="rotate({rotation:g} {x:g} {y:g})" aria-label="畫面內文字">'
         + "".join(texts)
         + "</g>"
     )
